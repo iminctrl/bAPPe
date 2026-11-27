@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAPE 1-1 | Class Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --garnet:#4E0C17;
+      --crimson:#8C1D2C;
+      --crimson-dark:#6F1522;
+      --gold:#E2B23C;
+      --gold-soft:#F8EBC4;
+      --gold-deep:#7A5A08;
+      --page:#F8F5F4;
+      --ink:#24181A;
+      --muted:#6F6264;
+      --line:#E6DCDD;
+      --danger:#B3261E;
+      --display:'Bodoni Moda','Didot','Bodoni 72',Georgia,'Times New Roman',serif;
+      --ui:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%}
+    body{font-family:var(--ui);background:var(--page);color:var(--ink);line-height:1.6;font-size:16px}
+    [hidden]{display:none!important}
+    h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+    button{font-family:inherit;cursor:pointer}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .muted{color:var(--muted);font-size:15px}
+
+    /* ---------- Buttons & links ---------- */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border:1px solid transparent;border-radius:6px;font-weight:600;font-size:15px;transition:background .15s,border-color .15s,color .15s}
+    .btn-primary{background:var(--crimson);color:#fff}
+    .btn-primary:hover{background:var(--crimson-dark)}
+    .btn-gold{background:var(--gold);color:var(--garnet)}
+    .btn-gold:hover{background:#EBC25C}
+    .btn-line{background:#fff;color:var(--crimson);border-color:var(--line)}
+    .btn-line:hover{border-color:var(--crimson)}
+    .btn-onred{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+    .btn-onred:hover{border-color:var(--gold);color:var(--gold-soft)}
+    .btn-sm{padding:8px 14px;font-size:14px}
+    .btn-block{width:100%}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .textbtn,.textlink{background:none;border:none;padding:0;font-size:14px;font-weight:600;color:var(--crimson);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+    .textbtn:hover,.textlink:hover{color:var(--crimson-dark)}
+    .textbtn.danger{color:var(--danger)}
+
+    /* ---------- Forms ---------- */
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+    .field label{font-size:14px;font-weight:600;color:var(--ink)}
+    .input{width:100%;padding:11px 13px;border:1px solid #D5C9CA;border-radius:6px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+    .input:focus{outline:none;border-color:var(--crimson);box-shadow:0 0 0 3px rgba(226,178,60,.45)}
+    textarea.input{resize:vertical;min-height:120px}
+    .hint{font-size:13px;color:var(--muted)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .check{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:18px}
+    .check input{width:18px;height:18px;accent-color:var(--crimson)}
+    .form-error{background:#FBE9EA;border:1px solid #F0BFC5;color:var(--crimson-dark);padding:10px 12px;border-radius:6px;font-size:14px;margin-bottom:16px}
+    .pw{position:relative}
+    .pw .input{padding-right:70px}
+    .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--crimson);font-weight:600;font-size:13px;padding:6px 10px}
+    @media(max-width:560px){.row2{grid-template-columns:1fr}}
+
+    /* ---------- Signature element: the 1-1 numeral ---------- */
+    .numeral{font-family:var(--display);font-weight:700;color:var(--gold);line-height:.82;letter-spacing:-.04em;user-select:none}
+
+    /* ---------- Splash ---------- */
+    .splash{position:fixed;inset:0;background:var(--crimson);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#F4D9DC;z-index:100}
+    .splash .numeral{font-size:120px}
+
+    /* ---------- Login ---------- */
+    #loginView{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+    .login-hero{position:relative;background:var(--crimson);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;overflow:hidden}
+    .login-hero::before,.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(226,178,60,.6);pointer-events:none}
+    .login-hero .numeral{font-size:clamp(120px,20vw,260px)}
+    .login-hero h1{font-size:clamp(32px,3.6vw,48px);max-width:560px}
+    .login-hero p{color:#F4D9DC;max-width:46ch;margin-top:16px;font-size:17px}
+    .login-panel{background:#fff;display:flex;align-items:center;justify-content:center;padding:40px 28px}
+    .login-box{width:100%;max-width:400px}
+    .login-box h2{font-size:34px;color:var(--crimson);margin-bottom:8px}
+    .seg{display:flex;border-bottom:1px solid var(--line);margin:24px 0 22px}
+    .seg button{flex:1;background:none;border:none;padding:12px 8px;font-weight:600;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+    .seg button.active{color:var(--crimson);border-bottom-color:var(--gold)}
+    @media(max-width:860px){
+      #loginView{grid-template-columns:1fr}
+      .login-hero{padding:40px 32px;gap:24px}
+      .login-hero .numeral{font-size:112px}
+    }
+
+    /* ---------- App shell ---------- */
+    .topbar{background:var(--crimson);color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+    .topbar-in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:baseline;gap:12px}
+    .brand-name{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:.01em}
+    .brand-sub{font-size:14px;color:var(--gold-soft);padding-left:12px;border-left:1px solid var(--gold)}
+    .user{display:flex;align-items:center;gap:10px}
+    .user-meta{display:flex;align-items:center;gap:10px;margin-right:6px}
+    .user-name{font-size:14px;font-weight:600}
+    .chip{background:var(--gold);color:var(--garnet);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+    .tabs{background:#fff;border-bottom:1px solid var(--line)}
+    .tabs-in{max-width:1100px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+    .tab{background:none;border:none;padding:16px 16px 13px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+    .tab:hover{color:var(--crimson)}
+    .tab.active{color:var(--crimson);border-bottom-color:var(--gold)}
+    main{max-width:1100px;margin:0 auto;padding:36px 20px 72px}
+    @media(max-width:640px){.user-name,.brand-sub{display:none}.topbar-in{padding:10px 14px}}
+
+    .view-head{margin-bottom:28px}
+    .view-head h2{font-size:clamp(28px,4vw,38px);color:var(--crimson)}
+    .view-head p{color:var(--muted);margin-top:6px;max-width:60ch}
+    .rule{height:3px;width:48px;background:var(--gold);margin-top:14px}
+    .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .sub-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:44px 0 16px;flex-wrap:wrap}
+    .sub-head h3{font-size:26px;color:var(--crimson)}
+
+    /* ---------- Home ---------- */
+    .hero{position:relative;overflow:hidden;background:var(--crimson);color:#fff;padding:56px 48px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .hero-copy{position:relative;max-width:560px}
+    .hero h1{font-size:clamp(32px,4.6vw,52px)}
+    .hero .greet{margin-top:18px;font-size:19px;color:var(--gold-soft);font-weight:500}
+    .hero .role-note{margin-top:6px;color:#F4D9DC;max-width:50ch}
+    .hero .numeral{font-size:clamp(110px,18vw,230px);flex-shrink:0}
+    @media(max-width:700px){.hero{padding:40px 28px}.hero .numeral{display:none}}
+
+    .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--gold);margin-bottom:44px}
+    .glance-item{background:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+    .glance-label{font-size:14px;color:var(--muted);font-weight:500}
+    .glance-value{font-family:var(--display);font-weight:600;font-size:24px;color:var(--crimson);line-height:1.25;overflow-wrap:anywhere}
+    .glance-value.neg{color:var(--danger)}
+    .glance-sub{font-size:14px;color:var(--muted);flex:1}
+    .glance-item .textlink{margin-top:8px}
+
+    /* ---------- Notices (announcements) ---------- */
+    .notices{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:0 28px}
+    .notice{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+    .notice:first-child{border-top:none}
+    .datebox{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+    .datebox .day{font-family:var(--display);font-weight:700;font-size:46px;color:var(--crimson)}
+    .datebox .mon{font-size:13px;color:var(--muted);margin-top:8px;font-weight:500}
+    .notice h3{font-size:22px}
+    .body{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+    .notice-foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;font-family:var(--ui);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+    .pill.gold{background:var(--gold-soft);color:var(--gold-deep);border:1px solid #EBD28A}
+    .pill.red{background:#FBE6E8;color:var(--crimson-dark);border:1px solid #F0BFC5}
+    .pill.gray{background:#EFEAEA;color:var(--muted);border:1px solid var(--line)}
+    .pill.green{background:#E3F4E7;color:#14501F;border:1px solid #A9D5B1;margin-left:0}
+    @media(max-width:560px){
+      .notices,.ledger{padding:0 18px}
+      .notice{grid-template-columns:1fr;gap:10px}
+      .datebox{flex-direction:row;align-items:baseline;gap:8px}
+      .datebox .day{font-size:34px}
+      .datebox .mon{margin-top:0}
+    }
+
+    /* ---------- Minutes ---------- */
+    details.minute{border-top:1px solid var(--line)}
+    details.minute:first-child{border-top:none}
+    details.minute summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:88px minmax(0,1fr) 24px;gap:20px;align-items:center;padding:24px 0}
+    details.minute summary::-webkit-details-marker{display:none}
+    .minute-title h3{font-size:21px}
+    .minute-title .sub{font-size:14px;color:var(--muted)}
+    .chev{width:10px;height:10px;border-right:2px solid var(--crimson);border-bottom:2px solid var(--crimson);transform:rotate(45deg);transition:transform .2s;justify-self:center}
+    details[open] .chev{transform:rotate(-135deg)}
+    .minute-body{padding:0 0 26px 108px}
+    .minute-body .textlink{display:inline-block;margin-top:14px}
+    @media(max-width:560px){
+      details.minute summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px 12px}
+      details.minute summary .datebox{grid-column:1 / -1}
+      .minute-body{padding-left:0}
+    }
+
+    /* ---------- Finance ledger & table ---------- */
+    .ledger{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:0 28px}
+    .ledger-item{padding:24px 0;border-top:1px solid var(--line)}
+    .ledger-item:first-child{border-top:none}
+    .ledger-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+
+    /* Payment tracker */
+    details.tracker{margin-top:20px;border:1px solid var(--line);background:#FDFBFB}
+    details.tracker>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:13px 16px}
+    details.tracker>summary::-webkit-details-marker{display:none}
+    details.tracker[open]>summary{border-bottom:1px solid var(--line);background:var(--gold-soft)}
+    details.tracker .chev{margin-left:auto;flex-shrink:0}
+    .tracker-title{font-weight:600}
+    .tracker-count{font-size:14px;color:var(--muted)}
+    .tracker-bar{flex:0 1 180px;min-width:80px;height:6px;background:#F0CFD3;border-radius:3px;overflow:hidden}
+    .tracker-bar span{display:block;height:100%;background:#2E7D32;transition:width .2s}
+    .tracker-body{padding:16px}
+    .tracker-tools{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--muted)}
+    .tracker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+    .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:10px 12px;border:1px solid;border-left-width:6px;border-radius:3px;font-family:inherit;line-height:1.3}
+    .tile-name{font-weight:600;font-size:14px}
+    .tile-state{font-size:12px;font-weight:500}
+    .tile.paid{background:#E3F4E7;border-color:#2E7D32;color:#14501F}
+    .tile.unpaid{background:#FBE3E5;border-color:#C62828;color:#7A1018}
+    button.tile{cursor:pointer;transition:filter .1s}
+    button.tile:hover{filter:brightness(.96)}
+    .tile.pending{opacity:.55;pointer-events:none}
+    .ledger-main h4{font-size:21px}
+    .ledger-amount{text-align:right}
+    .ledger-amount strong{display:block;font-family:var(--display);font-size:30px;color:var(--crimson);line-height:1.1}
+    .ledger-amount span{font-size:13px;color:var(--muted)}
+    .table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold)}
+    table{width:100%;border-collapse:collapse;min-width:600px}
+    th{background:var(--garnet);color:#fff;font-size:14px;font-weight:600;text-align:left;padding:12px 16px}
+    td{padding:14px 16px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+    th.num,td.num{text-align:right;white-space:nowrap}
+    td.item{font-weight:600}
+    td.det{color:var(--muted)}
+    tfoot td{background:var(--gold-soft);font-weight:700;color:var(--garnet);border-top:2px solid var(--gold)}
+
+    /* ---------- Panels (officer forms, suggestion form) ---------- */
+    .panel{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:28px;margin-bottom:24px}
+    .panel h3{font-size:22px;color:var(--crimson);margin-bottom:18px}
+    .panel-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .narrow{max-width:680px}
+
+    /* Elections */
+    .election-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:24px 28px;margin-bottom:24px}
+    .election-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+    .election-head h3{font-size:24px;color:var(--crimson)}
+    .election-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+    .pie-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+    .pie{width:150px;height:150px;border-radius:50%;flex-shrink:0;transition:background .3s ease;box-shadow:0 0 0 1px var(--line)}
+    .pie-legend{display:flex;flex-direction:column;gap:9px;flex:1;min-width:180px}
+    .pie-legend-row{display:flex;align-items:center;gap:10px;font-size:14px}
+    .pie-swatch{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+    .pie-legend-name{font-weight:600;flex:1;overflow-wrap:anywhere}
+    .pie-legend-count{color:var(--muted);white-space:nowrap}
+    @media(max-width:480px){.pie-wrap{flex-direction:column;align-items:flex-start}}
+    .election-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .vote-options{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+    .vote-option{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px}
+    .vote-option:hover{border-color:var(--crimson)}
+    .vote-option input{width:18px;height:18px;accent-color:var(--crimson);flex-shrink:0}
+    .voted-note{background:var(--gold-soft);color:var(--gold-deep);border:1px solid #EBD28A;padding:10px 14px;border-radius:6px;font-size:14px;margin:16px 0;font-weight:600}
+    .candidate-row{display:flex;gap:8px;margin-bottom:8px}
+    .candidate-row .input{flex:1}
+
+    .empty{background:#fff;border:1px dashed #D5C9CA;padding:44px 24px;text-align:center}
+    .empty h4{font-size:22px;color:var(--crimson);margin-bottom:6px}
+    .empty p{color:var(--muted);max-width:46ch;margin:0 auto}
+
+    /* ---------- Toast & modal ---------- */
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--garnet);color:#fff;padding:12px 20px;border-radius:6px;font-size:15px;border-left:4px solid var(--gold);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100% - 32px)}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .toast.error{background:var(--danger);border-left-color:#FFD9D6}
+    .modal-bg{position:fixed;inset:0;background:rgba(36,24,26,.6);display:grid;place-items:center;z-index:90;padding:20px}
+    .modal{background:#fff;padding:28px;max-width:420px;width:100%;border-top:4px solid var(--gold)}
+    .modal h3{font-size:22px;color:var(--crimson);margin-bottom:8px}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+
+  <!-- Splash while restoring a session -->
+  <div id="splash" class="splash" hidden>
+    <div class="numeral" aria-hidden="true">1-1</div>
+    <p>Opening the portal</p>
+  </div>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="loginView" hidden>
+    <section class="login-hero">
+      <div class="numeral" aria-hidden="true">1-1</div>
+      <div>
+        <h1>Welcome to the BAPE 1-1 Website</h1>
+        <p>Announcements, meeting minutes, class finances, and a suggestion box, all in one place for our class.</p>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-box">
+        <h2>Sign in</h2>
+        <p class="muted">Students sign in with their full name and student number. Class officers use their role password.</p>
+
+        <div class="seg" role="tablist">
+          <button type="button" class="active" data-mode="student" role="tab">Student</button>
+          <button type="button" data-mode="officer" role="tab">Officer</button>
+        </div>
+
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+
+        <form id="studentForm" autocomplete="off">
+          <div class="field">
+            <label for="sName">Full name</label>
+            <input class="input" id="sName" type="text" placeholder="For example: Juan Dela Cruz" required>
+            <span class="hint">First name then surname, or surname then first name. Either works.</span>
+          </div>
+          <div class="field">
+            <label for="sNum">Student number (your password)</label>
+            <div class="pw">
+              <input class="input" id="sNum" type="password" placeholder="2026-XXXXX-MN-0" required>
+              <button type="button" class="pw-toggle" data-target="sNum">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Sign in as student</button>
+        </form>
+
+        <form id="officerForm" autocomplete="off" hidden>
+          <div class="field">
+            <label for="oRole">Officer role</label>
+            <select class="input" id="oRole" required>
+              <option value="PRESIDENT">President</option>
+              <option value="VP_EXTERNAL">Vice President - External</option>
+              <option value="VP_INTERNAL">Vice President - Internal</option>
+              <option value="PIO">Public Information Officer</option>
+              <option value="SECRETARY">Secretary</option>
+              <option value="TREASURER">Treasurer</option>
+              <option value="ADMIN">Overall Admin</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oPass">Password</label>
+            <div class="pw">
+              <input class="input" id="oPass" type="password" required>
+              <button type="button" class="pw-toggle" data-target="oPass">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Sign in as officer</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <span class="brand-name">BAPE 1-1</span>
+          <span class="brand-sub">Class portal</span>
+        </div>
+        <div class="user">
+          <div class="user-meta">
+            <span class="user-name" id="userName"></span>
+            <span class="chip" id="userRole"></span>
+          </div>
+          <button class="btn btn-sm btn-onred" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn btn-sm btn-onred" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <div class="tabs-in">
+        <button class="tab" data-view="home" type="button">Home</button>
+        <button class="tab" data-view="announcements" type="button">Announcements</button>
+        <button class="tab" data-view="minutes" type="button">Meeting minutes</button>
+        <button class="tab" data-view="finance" type="button">Class finance</button>
+        <button class="tab" data-view="suggestions" id="tab-suggestions" type="button">Suggestion box</button>
+        <button class="tab" data-view="elections" type="button">Elections</button>
+        <button class="tab" data-view="donations" type="button">Donations</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>Welcome to the BAPE 1-1 Website</h1>
+            <p class="greet" id="homeGreeting"></p>
+            <p class="role-note" id="homeRoleNote"></p>
+          </div>
+          <div class="numeral" aria-hidden="true">1-1</div>
+        </div>
+
+        <div class="glance" id="homeGlance"></div>
+
+        <div class="sub-head" style="margin-top:0">
+          <h3>Recent announcements</h3>
+          <button class="textlink" type="button" data-goto="announcements">See all announcements</button>
+        </div>
+        <div id="homeRecent"></div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="view" id="view-announcements" hidden>
+        <div class="view-head head-row">
+          <div>
+            <h2>Announcements</h2>
+            <div class="rule"></div>
+            <p style="margin-top:14px">News and reminders from your class officers.</p>
+          </div>
+          <button class="btn btn-gold" type="button" data-toggle="annForm" data-perm="announcements">Post an announcement</button>
+        </div>
+
+        <form class="panel" id="annForm" data-perm="announcements" hidden>
+          <h3>New announcement</h3>
+          <div class="field"><label for="annTitle">Title</label><input class="input" id="annTitle" maxlength="120" required></div>
+          <div class="field"><label for="annMessage">Message</label><textarea class="input" id="annMessage" maxlength="3000" required></textarea></div>
+          <label class="check"><input type="checkbox" id="annImportant"> Mark as important</label>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Post announcement</button>
+            <button class="btn btn-line" type="button" data-toggle="annForm">Cancel</button>
+          </div>
+        </form>
+
+        <div id="annList"></div>
+      </section>
+
+      <!-- MINUTES -->
+      <section class="view" id="view-minutes" hidden>
+        <div class="view-head head-row">
+          <div>
+            <h2>Meeting minutes</h2>
+            <div class="rule"></div>
+            <p style="margin-top:14px">Records of class meetings. Select a meeting to read it.</p>
+          </div>
+          <button class="btn btn-gold" type="button" data-toggle="minForm" data-perm="minutes">Post minutes</button>
+        </div>
+
+        <form class="panel" id="minForm" data-perm="minutes" hidden>
+          <h3>New meeting minutes</h3>
+          <div class="row2">
+            <div class="field"><label for="minDate">Meeting date</label><input class="input" id="minDate" type="date" required></div>
+            <div class="field"><label for="minTitle">Meeting title</label><input class="input" id="minTitle" maxlength="150" placeholder="General assembly" required></div>
+          </div>
+          <div class="field"><label for="minContent">Minutes</label><textarea class="input" id="minContent" maxlength="10000" style="min-height:220px" required></textarea></div>
+          <div class="field"><label for="minLink">Link to the full document (optional)</label><input class="input" id="minLink" type="url" placeholder="https://drive.google.com/..."></div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Post minutes</button>
+            <button class="btn btn-line" type="button" data-toggle="minForm">Cancel</button>
+          </div>
+        </form>
+
+        <div id="minList"></div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="view" id="view-finance" hidden>
+        <div class="view-head">
+          <h2>Class finance</h2>
+          <div class="rule"></div>
+          <p style="margin-top:14px">What the class needs to contribute, and where the money has gone. Posted by the Treasurer.</p>
+        </div>
+
+        <div class="glance" id="finGlance"></div>
+
+        <div class="sub-head" style="margin-top:0">
+          <h3>Contributions needed</h3>
+          <button class="btn btn-gold btn-sm" type="button" data-toggle="conForm" data-perm="finance">Add a contribution</button>
+        </div>
+        <form class="panel" id="conForm" data-perm="finance" hidden>
+          <h3>New contribution</h3>
+          <div class="field"><label for="conTitle">What is it for?</label><input class="input" id="conTitle" maxlength="150" placeholder="Class shirt" required></div>
+          <div class="row2">
+            <div class="field"><label for="conAmount">Amount per student (PHP)</label><input class="input" id="conAmount" type="number" step="0.01" min="0.01" inputmode="decimal" required></div>
+            <div class="field"><label for="conDeadline">Deadline (optional)</label><input class="input" id="conDeadline" type="date"></div>
+          </div>
+          <div class="field"><label for="conDetails">Details (optional)</label><textarea class="input" id="conDetails" maxlength="800" style="min-height:90px" placeholder="How and where to pay"></textarea></div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Post contribution</button>
+            <button class="btn btn-line" type="button" data-toggle="conForm">Cancel</button>
+          </div>
+        </form>
+        <div id="conList"></div>
+
+        <div class="sub-head">
+          <h3>Expenses</h3>
+          <button class="btn btn-gold btn-sm" type="button" data-toggle="expForm" data-perm="finance">Add an expense</button>
+        </div>
+        <form class="panel" id="expForm" data-perm="finance" hidden>
+          <h3>New expense</h3>
+          <div class="row2">
+            <div class="field"><label for="expDate">Date</label><input class="input" id="expDate" type="date" required></div>
+            <div class="field"><label for="expAmount">Amount (PHP)</label><input class="input" id="expAmount" type="number" step="0.01" min="0.01" inputmode="decimal" required></div>
+          </div>
+          <div class="field"><label for="expItem">Item</label><input class="input" id="expItem" maxlength="150" placeholder="Printing of certificates" required></div>
+          <div class="field"><label for="expDetails">Details (optional)</label><textarea class="input" id="expDetails" maxlength="500" style="min-height:90px"></textarea></div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Post expense</button>
+            <button class="btn btn-line" type="button" data-toggle="expForm">Cancel</button>
+          </div>
+        </form>
+        <div id="expList"></div>
+
+        <div id="extraSection" data-perm="paymentsView" hidden>
+          <div class="sub-head">
+            <h3>Additional contributions</h3>
+            <button class="btn btn-gold btn-sm" type="button" data-toggle="extraForm" data-perm="finance">Record extra given</button>
+          </div>
+          <p class="hint" style="margin-bottom:16px">For when a student gives more than the set amount for a contribution.</p>
+          <form class="panel" id="extraForm" data-perm="finance" hidden>
+            <h3>Record an additional contribution</h3>
+            <div class="row2">
+              <div class="field"><label for="extraStudent">Student</label><select class="input" id="extraStudent" required></select></div>
+              <div class="field"><label for="extraAmount">Amount given (PHP)</label><input class="input" id="extraAmount" type="number" step="0.01" min="0.01" inputmode="decimal" required></div>
+            </div>
+            <div class="field"><label for="extraNote">Note (optional)</label><input class="input" id="extraNote" maxlength="300" placeholder="e.g. Gave extra for the class banner"></div>
+            <div class="panel-actions">
+              <button class="btn btn-primary" type="submit">Record</button>
+              <button class="btn btn-line" type="button" data-toggle="extraForm">Cancel</button>
+            </div>
+          </form>
+          <div id="extraList"></div>
+        </div>
+      </section>
+
+      <!-- SUGGESTIONS -->
+      <section class="view" id="view-suggestions" hidden>
+        <div class="view-head">
+          <h2 id="sugTitle">Suggestion box</h2>
+          <div class="rule"></div>
+          <p style="margin-top:14px" id="sugIntro"></p>
+        </div>
+
+        <form class="panel narrow" id="sugForm" hidden>
+          <h3>Send a suggestion</h3>
+          <div class="field">
+            <label for="sugCategory">Category</label>
+            <select class="input" id="sugCategory">
+              <option>General</option>
+              <option>Event idea</option>
+              <option>Concern</option>
+              <option>Class finance</option>
+              <option>Website</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sugMessage">Your suggestion</label>
+            <textarea class="input" id="sugMessage" maxlength="2000" style="min-height:160px" required></textarea>
+            <span class="hint" id="sugCount">0 of 2000 characters</span>
+          </div>
+          <label class="check"><input type="checkbox" id="sugAnon"> Send anonymously. Your name will not be shown to the officers reviewing suggestions.</label>
+          <button class="btn btn-primary" type="submit">Send suggestion</button>
+        </form>
+
+        <p class="hint" id="sugAuthorNote" style="margin-bottom:20px" hidden>Only you can see the real names behind suggestions marked anonymous. Everyone else sees "Anonymous".</p>
+        <div id="sugInbox" hidden></div>
+      </section>
+
+      <!-- ELECTIONS -->
+      <section class="view" id="view-elections" hidden>
+        <div class="view-head head-row">
+          <div>
+            <h2>Elections</h2>
+            <div class="rule"></div>
+            <p style="margin-top:14px">Cast your vote and watch the count update as it comes in.</p>
+          </div>
+          <button class="btn btn-gold" type="button" data-toggle="electionCreateForm" data-perm="electionsManage" hidden>Start a new election</button>
+        </div>
+
+        <form class="panel narrow" id="electionCreateForm" data-perm="electionsManage" hidden>
+          <h3>Start a new election</h3>
+          <div class="field"><label for="elecTitle">Election title</label><input class="input" id="elecTitle" maxlength="150" placeholder="Class President 2026" required></div>
+          <div class="field">
+            <label>Candidates</label>
+            <div id="elecCandidateInputs"></div>
+            <button type="button" class="textlink" id="elecAddCandidate" style="margin-top:4px">+ Add another candidate</button>
+          </div>
+          <p class="hint" style="margin-bottom:16px">A new election starts as a draft, visible only to admins, until you open it for voting.</p>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Create election</button>
+            <button class="btn btn-line" type="button" data-toggle="electionCreateForm">Cancel</button>
+          </div>
+        </form>
+
+        <div id="electionsList"></div>
+      </section>
+
+      <!-- DONATIONS -->
+      <section class="view" id="view-donations" hidden>
+        <div class="view-head">
+          <h2>Donations</h2>
+          <div class="rule"></div>
+          <p style="margin-top:14px">Request help from the class fund, or send to it. This is separate from class dues and contributions in Class finance.</p>
+        </div>
+
+        <div class="panel narrow" id="donationInfoCard">
+          <h3>Where to send a donation</h3>
+          <p class="body" id="donationAccountText" style="margin-top:0"></p>
+          <p class="body" id="donationNoteText"></p>
+          <p class="hint" id="donationUpdatedText"></p>
+          <button class="textlink" type="button" data-toggle="donationInfoForm" data-perm="donationsManage" hidden style="margin-top:10px">Update this</button>
+        </div>
+
+        <form class="panel narrow" id="donationInfoForm" data-perm="donationsManage" hidden>
+          <h3>Update donation info</h3>
+          <div class="field"><label for="donAccountInput">Donation account</label><input class="input" id="donAccountInput" maxlength="300" required></div>
+          <div class="field"><label for="donNoteInput">Fundraising note (optional)</label><textarea class="input" id="donNoteInput" maxlength="500" style="min-height:80px" placeholder="e.g. We've raised ₱2,450 so far."></textarea></div>
+          <div class="panel-actions">
+            <button class="btn btn-primary btn-sm" type="submit">Save</button>
+            <button class="btn btn-line btn-sm" type="button" data-toggle="donationInfoForm">Cancel</button>
+          </div>
+        </form>
+
+        <form class="panel narrow" id="donationForm" data-perm="donationsSubmit" hidden>
+          <h3>Request a donation</h3>
+          <p class="hint" style="margin-bottom:16px">This request is fully anonymous. Your name is never collected or stored, so no one, not even Hal or the Overall Admin, can see who sent it. You'll get a one-time ticket code afterward — save it, since you'll need it to confirm later that you received and properly used the funds.</p>
+          <div class="field"><label for="donAmount">Amount you're requesting (optional, PHP)</label><input class="input" id="donAmount" type="number" step="0.01" min="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="donMessage">What is this for?</label><textarea class="input" id="donMessage" maxlength="500" style="min-height:90px" placeholder="e.g. Need help affording the field trip fee" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Submit request</button>
+        </form>
+
+        <div class="panel narrow" id="donTicketResult" hidden>
+          <h3>Your ticket code</h3>
+          <p id="donTicketCode" style="font-family:var(--display);font-weight:700;font-size:30px;color:var(--crimson);margin:0 0 10px;letter-spacing:.06em"></p>
+          <p class="hint">Save this code somewhere safe. It won't be shown again, and you'll need it below once your request is resolved and you have a receipt to confirm.</p>
+        </div>
+
+        <form class="panel narrow" id="donReceiptForm" data-perm="donationsSubmit" hidden>
+          <h3>Confirm your donation</h3>
+          <p class="hint" style="margin-bottom:16px">Once your request has been resolved, enter your ticket code and a receipt number here to confirm you received the funds and used them properly.</p>
+          <div class="row2">
+            <div class="field"><label for="donTicketCodeInput">Your ticket code</label><input class="input" id="donTicketCodeInput" maxlength="20" placeholder="e.g. 7K4PX9" required></div>
+            <div class="field"><label for="donReceiptNumber">Receipt number</label><input class="input" id="donReceiptNumber" maxlength="100" required></div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Submit receipt</button>
+        </form>
+
+        <div id="donationsInbox" data-perm="donationsManage" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ helpers
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const state = { token: null, user: null, perms: {}, data: {}, view: 'home', loadedAt: 0, openTrackers: new Set(), electionPoll: null };
+
+  const ROLE_NOTES = {
+    STUDENT: 'You can read everything posted here. Use the Suggestion box to write to your officers.',
+    PRESIDENT: 'As President, you can post and remove announcements and meeting minutes.',
+    VP_EXTERNAL: 'As Vice President - External, you can post and remove announcements and meeting minutes.',
+    VP_INTERNAL: 'As Vice President - Internal, you can post and remove announcements and meeting minutes.',
+    PIO: 'As Public Information Officer, you can post and remove announcements.',
+    SECRETARY: 'As Secretary, you can post and remove meeting minutes.',
+    TREASURER: 'As Treasurer, you can post and remove expenses and contributions.',
+    ADMIN: 'As Overall Admin, you can manage every section and remove suggestions.'
+  };
+  ROLE_NOTES.HAL = ROLE_NOTES.STUDENT;
+
+  const store = {
+    get() { try { return sessionStorage.getItem('bape_token'); } catch (e) { return null; } },
+    set(v) { try { sessionStorage.setItem('bape_token', v); } catch (e) {} },
+    clear() { try { sessionStorage.removeItem('bape_token'); } catch (e) {} }
+  };
+
+  function run(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise((resolve, reject) => {
+      const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+      runner[fn].apply(runner, args);
+    });
+  }
+
+  // Calls a server function with the session token. Returns null when it already handled the problem.
+  async function call(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    try {
+      const res = await run.apply(null, [fn, state.token].concat(args));
+      if (res && res.code === 'AUTH') { forceLogout(res.error); return null; }
+      if (!res) { toast('The server did not respond. Please try again.', 'error'); return null; }
+      return res;
+    } catch (err) {
+      toast('Connection problem. Check your internet and try again.', 'error');
+      return null;
+    }
+  }
+
+  const peso = n => '\u20B1' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function toDate(s) {
+    if (!s) return null;
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(s + 'T00:00:00') : new Date(s);
+    return isNaN(d) ? null : d;
+  }
+  function fmtDate(s) {
+    const d = toDate(s);
+    return d ? d.toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }) : String(s || '');
+  }
+  function fmtDateTime(s) {
+    const d = toDate(s);
+    return d ? d.toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : String(s || '');
+  }
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  const truncate = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n).trim() + '...' : s; };
+  const safeLink = l => /^https?:\/\//i.test(String(l || ''));
+
+  let toastTimer;
+  function toast(msg, type) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type === 'error' ? ' error' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = 'toast'; }, 3800);
+  }
+
+  function setBusy(btn, busy, label) {
+    if (!btn) return;
+    if (busy) { btn.dataset.label = btn.textContent; btn.textContent = label || 'Working...'; btn.disabled = true; }
+    else { if (btn.dataset.label) btn.textContent = btn.dataset.label; btn.disabled = false; }
+  }
+
+  function confirmBox(title, msg, okLabel) {
+    return new Promise(resolve => {
+      const bg = document.createElement('div');
+      bg.className = 'modal-bg';
+      bg.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><h3>' + esc(title) + '</h3><p>' + esc(msg) +
+        '</p><div class="modal-actions"><button class="btn btn-line btn-sm" data-r="0">Cancel</button>' +
+        '<button class="btn btn-primary btn-sm" data-r="1">' + esc(okLabel || 'Confirm') + '</button></div></div>';
+      bg.addEventListener('click', e => {
+        const r = e.target.closest('[data-r]');
+        if (r) { bg.remove(); resolve(r.dataset.r === '1'); }
+        else if (e.target === bg) { bg.remove(); resolve(false); }
+      });
+      document.body.appendChild(bg);
+      const ok = bg.querySelector('[data-r="1"]'); if (ok) ok.focus();
+    });
+  }
+
+  const emptyHtml = (title, text) => '<div class="empty"><h4>' + esc(title) + '</h4><p>' + esc(text) + '</p></div>';
+  const delBtn = (section, id) => '<button class="textbtn danger" type="button" data-del="' + esc(section) + '" data-id="' + esc(id) + '">Delete</button>';
+
+  function dateBlock(s) {
+    const d = toDate(s);
+    if (!d) return '<div class="datebox"></div>';
+    return '<div class="datebox"><span class="day">' + d.getDate() + '</span><span class="mon">' +
+      esc(d.toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })) + '</span></div>';
+  }
+
+  // ------------------------------------------------------------------ rendering
+  function contribStatus(c) {
+    if (!c.Deadline) return { label: 'Open', cls: 'gold', active: true };
+    const today = todayStr();
+    if (c.Deadline < today) return { label: 'Past deadline', cls: 'gray', active: false };
+    const days = Math.round((new Date(c.Deadline + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
+    if (days <= 7) return { label: 'Due soon', cls: 'red', active: true };
+    return { label: 'Open', cls: 'gold', active: true };
+  }
+
+  function noticeHtml(r, canDel) {
+    const imp = r.Important === 'Yes';
+    return '<article class="notice">' + dateBlock(r.Timestamp) +
+      '<div><h3>' + esc(r.Title) + (imp ? '<span class="pill gold">Important</span>' : '') + '</h3>' +
+      '<p class="body">' + esc(r.Message) + '</p>' +
+      '<div class="notice-foot"><span>Posted ' + esc(fmtDateTime(r.Timestamp)) + ' by ' + esc(r.PostedBy) + '</span>' +
+      (canDel ? delBtn('announcements', r.ID) : '') + '</div></div></article>';
+  }
+
+  function minuteHtml(r, canDel) {
+    return '<details class="minute"><summary>' + dateBlock(r.MeetingDate) +
+      '<div class="minute-title"><h3>' + esc(r.Title) + '</h3><span class="sub">Meeting held on ' + esc(fmtDate(r.MeetingDate)) + '</span></div>' +
+      '<span class="chev" aria-hidden="true"></span></summary>' +
+      '<div class="minute-body"><p class="body" style="margin-top:0">' + esc(r.Content) + '</p>' +
+      (safeLink(r.Link) ? '<a class="textlink" target="_blank" rel="noopener" href="' + esc(r.Link) + '">Open the full document</a>' : '') +
+      '<div class="notice-foot"><span>Recorded by ' + esc(r.PostedBy) + '</span>' + (canDel ? delBtn('minutes', r.ID) : '') + '</div></div></details>';
+  }
+
+  function contribHtml(c, canDel) {
+    const st = contribStatus(c);
+    return '<article class="ledger-item"><div class="ledger-row"><div class="ledger-main"><h4>' + esc(c.Title) + '<span class="pill ' + st.cls + '">' + st.label + '</span></h4>' +
+      (c.Details ? '<p class="body">' + esc(c.Details) + '</p>' : '') +
+      '<div class="notice-foot"><span>' + (c.Deadline ? 'Deadline: ' + esc(fmtDate(c.Deadline)) : 'No deadline set') + '</span>' +
+      '<span>Posted by ' + esc(c.PostedBy) + '</span>' + (canDel ? delBtn('contributions', c.ID) : '') + '</div></div>' +
+      '<div class="ledger-amount"><strong>' + peso(c.AmountPerStudent) + '</strong><span>per student</span></div></div>' + trackerHtml(c) + '</article>';
+  }
+
+  // Payment tracker: a collapsible table of tiles, one per student (green = paid, red = not yet paid).
+  function trackerHtml(c) {
+    if (!state.perms.paymentsView) return '';
+    const roster = state.data.roster || [];
+    if (!roster.length) return '';
+    const canEdit = !!state.perms.paymentsEdit;
+    const paid = new Set((state.data.payments || {})[c.ID] || []);
+    const all = paid.size === roster.length;
+    const isOpen = state.openTrackers.has(c.ID) && !all;
+    const pct = Math.round(paid.size / roster.length * 100);
+
+    const tiles = roster.map((name, i) => {
+      const p = paid.has(i);
+      const inner = '<span class="tile-name">' + esc(name) + '</span><span class="tile-state">' + (p ? 'Paid' : 'Not yet paid') + '</span>';
+      return canEdit
+        ? '<button type="button" class="tile ' + (p ? 'paid' : 'unpaid') + '" data-pay="' + esc(c.ID) + '" data-i="' + i + '" aria-pressed="' + p + '">' + inner + '</button>'
+        : '<div class="tile ' + (p ? 'paid' : 'unpaid') + '" data-i="' + i + '">' + inner + '</div>';
+    }).join('');
+
+    return '<details class="tracker" data-cid="' + esc(c.ID) + '"' + (isOpen ? ' open' : '') + '>' +
+      '<summary><span class="tracker-title">Payment tracker</span>' +
+      '<span class="tracker-count">' + paid.size + ' of ' + roster.length + ' paid</span>' +
+      '<span class="tracker-bar"><span style="width:' + pct + '%"></span></span>' +
+      '<span class="pill green" data-allpaid' + (all ? '' : ' hidden') + '>Everyone has paid</span>' +
+      '<span class="chev" aria-hidden="true"></span></summary>' +
+      '<div class="tracker-body">' +
+      (canEdit
+        ? '<div class="tracker-tools"><span>Select a name to switch it between paid and not yet paid.</span>' +
+          '<button class="textbtn" type="button" data-payall="' + esc(c.ID) + '" data-val="1">Mark everyone as paid</button>' +
+          '<button class="textbtn danger" type="button" data-payall="' + esc(c.ID) + '" data-val="0">Reset everyone to not yet paid</button></div>'
+        : '<div class="tracker-tools"><span>View only. The Treasurer keeps this list up to date.</span></div>') +
+      '<div class="tracker-grid">' + tiles + '</div></div></details>';
+  }
+
+  function trackerEl(cid) {
+    return document.querySelector('details.tracker[data-cid="' + cid + '"]');
+  }
+
+  // Updates state and the on-screen tiles in place (so the dropdown stays open while you click).
+  function applyPaid(cid, indexes, paid) {
+    state.data.payments = state.data.payments || {};
+    const set = new Set(state.data.payments[cid] || []);
+    indexes.forEach(i => { if (paid) set.add(i); else set.delete(i); });
+    state.data.payments[cid] = Array.from(set);
+
+    const roster = state.data.roster || [];
+    const d = trackerEl(cid);
+    if (!d || !roster.length) return;
+    $$('.tile', d).forEach(t => {
+      const p = set.has(Number(t.dataset.i));
+      t.classList.toggle('paid', p);
+      t.classList.toggle('unpaid', !p);
+      if (t.tagName === 'BUTTON') t.setAttribute('aria-pressed', String(p));
+      t.querySelector('.tile-state').textContent = p ? 'Paid' : 'Not yet paid';
+    });
+    const all = set.size === roster.length;
+    $('.tracker-count', d).textContent = set.size + ' of ' + roster.length + ' paid';
+    $('.tracker-bar span', d).style.width = Math.round(set.size / roster.length * 100) + '%';
+    $('[data-allpaid]', d).hidden = !all;
+    if (all) { state.openTrackers.delete(cid); d.open = false; } // everyone paid: fold the dropdown away
+    refreshFundsGlance();
+  }
+
+  function glanceHtml(items) {
+    return items.map(i =>
+      '<div class="glance-item"' + (i.id ? ' id="' + esc(i.id) + '"' : '') + '><span class="glance-label">' + esc(i.label) + '</span>' +
+      '<span class="glance-value' + (i.neg ? ' neg' : '') + '">' + esc(i.value) + '</span>' +
+      '<span class="glance-sub">' + esc(i.sub || '') + '</span>' +
+      (i.go ? '<button class="textlink" type="button" data-goto="' + i.go + '">' + esc(i.cta) + '</button>' : '') + '</div>'
+    ).join('');
+  }
+
+  // Total funds currently held: how much has been collected (based on who is marked paid)
+  // minus everything the Treasurer has recorded as spent.
+  function computeFunds() {
+    const cons = state.data.contributions || [];
+    const payments = state.data.payments || {};
+    const exps = state.data.expenses || [];
+    const extra = state.data.extraContributions || [];
+    const collected = cons.reduce((sum, c) => sum + (payments[c.ID] || []).length * (Number(c.AmountPerStudent) || 0), 0)
+      + extra.reduce((s, r) => s + (Number(r.Amount) || 0), 0);
+    const expenses = exps.reduce((s, r) => s + (Number(r.Amount) || 0), 0);
+    return { collected, expenses, balance: collected - expenses };
+  }
+
+  function fundsGlanceItems() {
+    if (!state.perms.paymentsView) return [];
+    const f = computeFunds();
+    return [
+      { id: 'glanceCollected', label: 'Funds collected', value: peso(f.collected), sub: 'Based on who has paid so far.' },
+      { id: 'glanceBalance', label: 'Net balance on hand', value: peso(f.balance), sub: 'Funds collected minus total expenses.', neg: f.balance < 0 }
+    ];
+  }
+
+  // Updates just the two funds numbers in place, so a single tile click doesn't redraw the whole page.
+  function refreshFundsGlance() {
+    if (!state.perms.paymentsView) return;
+    const f = computeFunds();
+    const c = document.getElementById('glanceCollected');
+    const b = document.getElementById('glanceBalance');
+    if (c) c.querySelector('.glance-value').textContent = peso(f.collected);
+    if (b) {
+      const v = b.querySelector('.glance-value');
+      v.textContent = peso(f.balance);
+      v.classList.toggle('neg', f.balance < 0);
+    }
+  }
+
+  function renderHome() {
+    const u = state.user, d = state.data;
+    $('#homeGreeting').textContent = 'Hello, ' + u.given + '.';
+    $('#homeRoleNote').textContent = ROLE_NOTES[u.role] || '';
+
+    const anns = d.announcements || [], mins = d.minutes || [], exps = d.expenses || [];
+    const ann = anns[0], min = mins[0];
+    const open = (d.contributions || []).filter(c => contribStatus(c).active)
+      .sort((a, b) => (a.Deadline || '9999').localeCompare(b.Deadline || '9999'));
+    const next = open[0];
+    const total = exps.reduce((s, r) => s + (Number(r.Amount) || 0), 0);
+
+    $('#homeGlance').innerHTML = glanceHtml([
+      { label: 'Latest announcement', value: ann ? ann.Title : 'None yet', sub: ann ? 'Posted ' + fmtDate(ann.Timestamp) : 'Nothing has been posted yet.', go: 'announcements', cta: 'Read announcements' },
+      { label: 'Latest meeting minutes', value: min ? min.Title : 'None yet', sub: min ? 'Meeting held on ' + fmtDate(min.MeetingDate) : 'No minutes have been posted yet.', go: 'minutes', cta: 'Read minutes' },
+      { label: 'Next contribution', value: next ? peso(next.AmountPerStudent) : 'Nothing due', sub: next ? next.Title + (next.Deadline ? ', due ' + fmtDate(next.Deadline) : '') : 'No open contributions right now.', go: 'finance', cta: 'See class finance' },
+      { label: 'Total class expenses', value: peso(total), sub: exps.length + (exps.length === 1 ? ' expense recorded' : ' expenses recorded'), go: 'finance', cta: 'See expenses' }
+    ]);
+
+    const recent = anns.slice(0, 3);
+    $('#homeRecent').innerHTML = recent.length
+      ? '<div class="notices">' + recent.map(r => noticeHtml(r, false)).join('') + '</div>'
+      : emptyHtml('No announcements yet', 'New announcements from your class officers will appear here.');
+  }
+
+  function renderAnnouncements() {
+    const rows = state.data.announcements || [], can = !!state.perms.announcements;
+    $('#annList').innerHTML = rows.length
+      ? '<div class="notices">' + rows.map(r => noticeHtml(r, can)).join('') + '</div>'
+      : emptyHtml('No announcements yet', can ? 'Use "Post an announcement" to share the first one.' : 'New announcements from your class officers will appear here.');
+  }
+
+  function renderMinutes() {
+    const rows = state.data.minutes || [], can = !!state.perms.minutes;
+    $('#minList').innerHTML = rows.length
+      ? '<div class="notices">' + rows.map(r => minuteHtml(r, can)).join('') + '</div>'
+      : emptyHtml('No minutes yet', can ? 'Use "Post minutes" to add the first meeting.' : 'Meeting minutes will appear here.');
+  }
+
+  function renderFinance() {
+    const can = !!state.perms.finance;
+    const cons = state.data.contributions || [], exps = state.data.expenses || [];
+    const total = exps.reduce((s, r) => s + (Number(r.Amount) || 0), 0);
+    const active = cons.filter(c => contribStatus(c).active);
+
+    $('#finGlance').innerHTML = glanceHtml(fundsGlanceItems().concat([
+      { label: 'Total expenses', value: peso(total), sub: exps.length + (exps.length === 1 ? ' expense recorded' : ' expenses recorded') },
+      { label: 'Open contributions', value: String(active.length), sub: active.length ? 'Still collecting from the class.' : 'Nothing is being collected right now.' }
+    ]));
+
+    $('#conList').innerHTML = cons.length
+      ? '<div class="ledger">' + cons.map(c => contribHtml(c, can)).join('') + '</div>'
+      : emptyHtml('No contributions yet', can ? 'Use "Add a contribution" to post what the class needs to pay.' : 'When the Treasurer posts a contribution, it will appear here.');
+
+    if (!exps.length) {
+      $('#expList').innerHTML = emptyHtml('No expenses yet', can ? 'Use "Add an expense" to record the first one.' : 'Recorded expenses will appear here.');
+    } else {
+      $('#expList').innerHTML = '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Details</th><th class="num">Amount</th>' +
+        (can ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        exps.map(r => '<tr><td>' + esc(fmtDate(r.Date)) + '</td><td class="item">' + esc(r.Item) + '</td><td class="det">' + esc(r.Details) +
+          '</td><td class="num">' + peso(r.Amount) + '</td>' + (can ? '<td class="num">' + delBtn('expenses', r.ID) + '</td>' : '') + '</tr>').join('') +
+        '</tbody><tfoot><tr><td colspan="3">Total expenses</td><td class="num">' + peso(total) + '</td>' + (can ? '<td></td>' : '') + '</tr></tfoot></table></div>';
+    }
+
+    renderExtraContributions();
+  }
+
+  function renderExtraContributions() {
+    const roster = state.data.roster || [];
+    const select = $('#extraStudent');
+    if (select && select.children.length !== roster.length) {
+      select.innerHTML = roster.map((name, i) => '<option value="' + i + '">' + esc(name) + '</option>').join('');
+    }
+
+    const can = !!state.perms.finance;
+    const rows = state.data.extraContributions || [];
+    if (!rows.length) {
+      $('#extraList').innerHTML = emptyHtml('No extra contributions recorded', can ? 'Use "Record extra given" when a student gives more than the set amount.' : 'Extra amounts students have given will appear here.');
+      return;
+    }
+    const sum = rows.reduce((s, r) => s + (Number(r.Amount) || 0), 0);
+    $('#extraList').innerHTML = '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Student</th><th>Note</th><th class="num">Amount</th>' +
+      (can ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr><td>' + esc(fmtDateTime(r.Timestamp)) + '</td><td class="item">' + esc(r.StudentName) + '</td><td class="det">' + esc(r.Note) +
+        '</td><td class="num">' + peso(r.Amount) + '</td>' + (can ? '<td class="num">' + delBtn('extraContribution', r.ID) + '</td>' : '') + '</tr>').join('') +
+      '</tbody><tfoot><tr><td colspan="3">Total extra given</td><td class="num">' + peso(sum) + '</td>' + (can ? '<td></td>' : '') + '</tr></tfoot></table></div>';
+  }
+
+  function renderSuggestions() {
+    const isStudent = state.user.role === 'STUDENT';
+    $('#sugForm').hidden = !isStudent;
+    $('#sugInbox').hidden = isStudent;
+    $('#sugAuthorNote').hidden = isStudent || !state.perms.suggestionsSeeAuthors;
+    $('#tab-suggestions').textContent = isStudent ? 'Suggestion box' : 'Suggestion inbox';
+    $('#sugTitle').textContent = isStudent ? 'Suggestion box' : 'Suggestion inbox';
+    $('#sugIntro').textContent = isStudent
+      ? 'Have an idea or a concern? Send it straight to your class officers.'
+      : 'Suggestions sent by students appear here, newest first.';
+    if (isStudent) return;
+
+    const rows = state.data.suggestions || [], canDel = !!state.perms.suggestionsDelete;
+    $('#sugInbox').innerHTML = rows.length
+      ? '<div class="notices">' + rows.map(r =>
+          '<article class="notice">' + dateBlock(r.Timestamp) + '<div><h3>' + esc(r.Category) + '</h3><p class="body">' + esc(r.Message) + '</p>' +
+          '<div class="notice-foot"><span>From ' + esc(r.From) + ', sent ' + esc(fmtDateTime(r.Timestamp)) + '</span>' +
+          (canDel ? delBtn('suggestions', r.ID) : '') + '</div></div></article>').join('') + '</div>'
+      : emptyHtml('No suggestions yet', 'When a student sends a suggestion, it will show up here.');
+  }
+
+  function applyPerms() {
+    $$('[data-perm]').forEach(el => {
+      const ok = !!state.perms[el.dataset.perm];
+      if (el.tagName === 'FORM') { if (!ok) el.hidden = true; } else { el.hidden = !ok; }
+    });
+  }
+
+  // ------------------------------------------------------------------ elections
+  const STATUS_PILL = { Draft: 'gray', Open: 'gold', Closed: 'green' };
+
+  const PIE_COLORS = ['#8C1D2C', '#E2B23C', '#4E0C17', '#2E7D32', '#1D5B8C', '#7A5A08', '#6F1522', '#5B3A8C', '#B3261E', '#1D8C6F', '#8C6F1D', '#3A4E8C'];
+
+  function pieHtml(candidates, tally, total) {
+    let acc = 0;
+    const slices = candidates.map((c, i) => {
+      const n = (tally && tally[c]) || 0;
+      const pct = total ? (n / total * 100) : 0;
+      const start = acc; acc += pct;
+      return PIE_COLORS[i % PIE_COLORS.length] + ' ' + start.toFixed(2) + '% ' + acc.toFixed(2) + '%';
+    });
+    const bg = total ? 'conic-gradient(' + slices.join(', ') + ')' : '#F0E6D8';
+    const legend = candidates.map((c, i) => {
+      const n = (tally && tally[c]) || 0;
+      const pct = total ? Math.round(n / total * 100) : 0;
+      return '<div class="pie-legend-row"><span class="pie-swatch" style="background:' + PIE_COLORS[i % PIE_COLORS.length] + '"></span>' +
+        '<span class="pie-legend-name">' + esc(c) + '</span>' +
+        '<span class="pie-legend-count">' + n + ' (' + pct + '%)</span></div>';
+    }).join('');
+    return '<div class="pie-wrap"><div class="pie" style="background:' + bg + '"></div><div class="pie-legend">' + legend + '</div></div>';
+  }
+
+  function ballotTableHtml(reveal) {
+    if (!reveal.ballots.length) return emptyHtml('No votes yet', 'Ballots will appear here as students vote.');
+    return '<div class="table-wrap"><table><thead><tr><th>Student</th><th>Voted for</th><th>Time</th></tr></thead><tbody>' +
+      reveal.ballots.map(b => '<tr><td class="item">' + esc(b.StudentName) + '</td><td>' + esc(b.Candidate) + '</td><td class="det">' + esc(fmtDateTime(b.Timestamp)) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function turnoutTilesHtml(reveal) {
+    const votedNames = reveal.ballots.map(b => b.StudentName);
+    const voted = votedNames.map(n => '<div class="tile paid" style="pointer-events:none"><span class="tile-name">' + esc(n) + '</span><span class="tile-state">Voted</span></div>').join('');
+    const notVoted = reveal.notVotedNames.map(n => '<div class="tile unpaid" style="pointer-events:none"><span class="tile-name">' + esc(n) + '</span><span class="tile-state">Not yet voted</span></div>').join('');
+    return '<div class="tracker-grid">' + voted + notVoted + '</div>';
+  }
+
+  function electionAuditHtml(e, opts) {
+    // opts.kind: 'hal' (always live) or 'admin' (only rendered when Status is Closed)
+    const open = state.openTrackers.has(opts.key);
+    const label = opts.kind === 'hal' ? 'Live audit — who voted, and for whom' : 'Who voted for whom';
+    return '<details class="tracker" data-cid="' + esc(opts.key) + '"' + (open ? ' open' : '') + '>' +
+      '<summary><span class="tracker-title">' + label + '</span>' +
+      '<span class="tracker-count">' + e.Reveal.votedCount + ' voted, ' + e.Reveal.notVotedCount + ' have not</span>' +
+      '<span class="chev" aria-hidden="true"></span></summary>' +
+      '<div class="tracker-body">' +
+      '<p class="hint" style="margin-bottom:14px">' + (opts.kind === 'hal'
+        ? 'Only you can see this. It updates in real time as students vote.'
+        : 'Visible to you because this election is closed.') + '</p>' +
+      turnoutTilesHtml(e.Reveal) +
+      '<div style="margin-top:18px">' + ballotTableHtml(e.Reveal) + '</div>' +
+      '</div></details>';
+  }
+
+  function electionCardHtml(e) {
+    const canManage = !!state.perms.electionsManage;
+    const canVote = !!state.perms.electionsVote;
+    const pill = STATUS_PILL[e.Status] || 'gray';
+
+    let actionsHtml = '';
+    if (canManage) {
+      const buttons = [];
+      if (e.Status === 'Draft') buttons.push('<button class="btn btn-gold btn-sm" type="button" data-elec-action="open" data-id="' + esc(e.ID) + '">Open for voting</button>');
+      if (e.Status === 'Open') buttons.push('<button class="btn btn-line btn-sm" type="button" data-elec-action="close" data-id="' + esc(e.ID) + '">Close election</button>');
+      buttons.push('<button class="textbtn danger" type="button" data-elec-action="delete" data-id="' + esc(e.ID) + '">Delete</button>');
+      actionsHtml = '<div class="election-actions">' + buttons.join('') + '</div>';
+    }
+
+    let voteHtml = '';
+    if (canVote) {
+      if (e.YouVoted) {
+        voteHtml = '<p class="voted-note">You have already voted in this election. Thank you!</p>';
+      } else if (e.Status === 'Open') {
+        voteHtml = '<form class="vote-form" data-vote-form="' + esc(e.ID) + '">' +
+          '<div class="vote-options">' + e.Candidates.map((c, i) =>
+            '<label class="vote-option"><input type="radio" name="vote-' + esc(e.ID) + '" value="' + esc(c) + '" ' + (i === 0 ? 'required' : '') + '>' + esc(c) + '</label>'
+          ).join('') + '</div>' +
+          '<button class="btn btn-primary btn-sm" type="submit">Cast your vote</button></form>';
+      }
+    }
+
+    let auditHtml = '';
+    if (state.perms.electionsLiveAudit) auditHtml += electionAuditHtml(e, { kind: 'hal', key: 'hal-' + e.ID });
+    else if (state.user.role === 'ADMIN' && e.Reveal) auditHtml += electionAuditHtml(e, { kind: 'admin', key: 'admin-' + e.ID });
+
+    return '<article class="election-card">' +
+      '<div class="election-head"><h3>' + esc(e.Title) + '<span class="pill ' + pill + '">' + esc(e.Status) + '</span></h3></div>' +
+      '<p class="election-sub">' + e.TotalVotes + (e.TotalVotes === 1 ? ' vote cast so far' : ' votes cast so far') + '</p>' +
+      pieHtml(e.Candidates, e.Tally, e.TotalVotes) +
+      voteHtml + actionsHtml +
+      (auditHtml ? '<div style="margin-top:20px">' + auditHtml + '</div>' : '') +
+      '</article>';
+  }
+
+  function renderElections() {
+    const rows = state.data.elections || [];
+    $('#electionsList').innerHTML = rows.length
+      ? rows.map(electionCardHtml).join('')
+      : emptyHtml('No elections yet', state.perms.electionsManage ? 'Use "Start a new election" to create the first one.' : 'Elections will appear here once one is open for voting.');
+  }
+
+  // ------------------------------------------------------------------ donations
+  function renderDonations() {
+    const info = state.data.donationInfo || {};
+    $('#donationAccountText').textContent = info.accountInfo || '[Temporary Donation Account #]';
+    $('#donationNoteText').textContent = info.note || '';
+    $('#donationNoteText').hidden = !info.note;
+    $('#donationUpdatedText').textContent = info.updatedAt
+      ? 'Last updated ' + fmtDateTime(info.updatedAt) + (info.updatedBy ? ' by ' + info.updatedBy : '')
+      : '';
+
+    $('#donationForm').hidden = !state.perms.donationsSubmit;
+    $('#donReceiptForm').hidden = !state.perms.donationsSubmit;
+
+    const canManage = !!state.perms.donationsManage;
+    if (canManage && document.activeElement && document.activeElement.closest && document.activeElement.closest('#donationInfoForm')) {
+      // don't clobber the form while the admin is actively editing it
+    } else if (canManage) {
+      $('#donAccountInput').value = info.accountInfo || '';
+      $('#donNoteInput').value = info.note || '';
+    }
+
+    if (!canManage) { $('#donationsInbox').innerHTML = ''; return; }
+    const rows = state.data.donations || [];
+    $('#donationsInbox').innerHTML = rows.length
+      ? '<div class="notices">' + rows.map(r => {
+          const resolved = r.Status === 'Resolved';
+          return '<article class="notice">' + dateBlock(r.Timestamp) + '<div><h3>' +
+            (r.Amount ? peso(r.Amount) : 'Amount not stated') +
+            '<span class="pill ' + (resolved ? 'green' : 'gold') + '">' + esc(r.Status) + '</span>' +
+            (r.ReceiptNumber ? '<span class="pill green">Receipt confirmed</span>' : '') + '</h3>' +
+            '<p class="body">' + esc(r.Message) + '</p>' +
+            (r.ReceiptNumber ? '<p class="hint">Receipt number: ' + esc(r.ReceiptNumber) + ' — submitted ' + esc(fmtDateTime(r.ReceiptAt)) + '</p>' : '') +
+            '<div class="notice-foot"><span>Sent ' + esc(fmtDateTime(r.Timestamp)) + '</span>' +
+            '<span>Ticket code: ' + esc(r.TicketCode || '—') + '</span>' +
+            (resolved && r.ResolvedBy ? '<span>Resolved by ' + esc(r.ResolvedBy) + '</span>' : '') +
+            '<button class="textbtn" type="button" data-don-action="' + (resolved ? 'reopen' : 'resolve') + '" data-id="' + esc(r.ID) + '">' + (resolved ? 'Reopen' : 'Mark as resolved') + '</button>' +
+            '<button class="textbtn danger" type="button" data-don-action="delete" data-id="' + esc(r.ID) + '">Delete</button>' +
+            '</div></div></article>';
+        }).join('') + '</div>'
+      : emptyHtml('No donation tickets yet', 'Tickets students submit will show up here.');
+  }
+
+  function renderAll() {
+    applyPerms();
+    renderHome(); renderAnnouncements(); renderMinutes(); renderFinance(); renderSuggestions();
+    renderElections(); renderDonations();
+  }
+
+  // ------------------------------------------------------------------ navigation
+  function showView(name) {
+    state.view = name;
+    $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + name; });
+    $$('.tab').forEach(t => {
+      const on = t.dataset.view === name;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    if (name === 'elections' || Date.now() - state.loadedAt > 60000) refreshData(true);
+
+    clearInterval(state.electionPoll);
+    if (name === 'elections') state.electionPoll = setInterval(() => refreshData(true), 8000);
+  }
+
+  async function refreshData(silent) {
+    const btn = $('#refreshBtn');
+    if (!silent) setBusy(btn, true, 'Refreshing');
+    const res = await call('refreshData');
+    if (!silent) setBusy(btn, false);
+    if (res && res.ok) {
+      state.data = res.data; state.perms = res.perms; state.loadedAt = Date.now();
+      renderAll();
+      if (!silent) toast('Up to date.');
+    } else if (res && !silent) {
+      toast(res.error, 'error');
+    }
+  }
+
+  // ------------------------------------------------------------------ session
+  function applyPayload(res) {
+    state.user = res.user; state.perms = res.perms; state.data = res.data; state.loadedAt = Date.now();
+  }
+
+  function enterApp() {
+    $('#splash').hidden = true;
+    $('#loginView').hidden = true;
+    $('#appView').hidden = false;
+    $('#userName').textContent = (state.user.role === 'STUDENT' || state.user.role === 'HAL') ? state.user.name : '';
+    $('#userRole').textContent = state.user.label;
+    renderAll();
+    showView('home');
+  }
+
+  function showLogin() {
+    $('#splash').hidden = true;
+    $('#appView').hidden = true;
+    $('#loginView').hidden = false;
+    $('#studentForm').reset(); $('#officerForm').reset();
+    $$('form.panel').forEach(f => { f.hidden = true; });
+    setLoginError('');
+  }
+
+  function forceLogout(message) {
+    clearInterval(state.electionPoll);
+    store.clear();
+    state.token = null; state.user = null; state.data = {}; state.perms = {};
+    showLogin();
+    if (message) setLoginError(message);
+  }
+
+  function setLoginError(msg) {
+    const box = $('#loginError');
+    box.textContent = msg || '';
+    box.hidden = !msg;
+  }
+
+  async function doLogin(payload, btn) {
+    setLoginError('');
+    setBusy(btn, true, 'Signing in');
+    try {
+      const res = await run('login', payload);
+      if (res && res.ok) {
+        state.token = res.token; store.set(res.token);
+        applyPayload(res);
+        enterApp();
+      } else {
+        setLoginError(res && res.error ? res.error : 'Sign in failed. Please try again.');
+      }
+    } catch (err) {
+      setLoginError('Connection problem. Check your internet and try again.');
+    }
+    setBusy(btn, false);
+  }
+
+  // ------------------------------------------------------------------ forms
+  function bindForm(formId, section, collect, doneMsg) {
+    const form = document.getElementById(formId);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type=submit]');
+      setBusy(btn, true, 'Posting');
+      const res = await call('addEntry', section, collect());
+      setBusy(btn, false);
+      if (res && res.ok) {
+        state.data[section] = res.rows;
+        form.reset();
+        form.hidden = true;
+        renderAll();
+        toast(doneMsg);
+      } else if (res) {
+        toast(res.error, 'error');
+      }
+    });
+  }
+
+  const val = id => document.getElementById(id).value;
+  bindForm('annForm', 'announcements', () => ({ title: val('annTitle'), message: val('annMessage'), important: $('#annImportant').checked }), 'Announcement posted.');
+  bindForm('minForm', 'minutes', () => ({ meetingDate: val('minDate'), title: val('minTitle'), content: val('minContent'), link: val('minLink') }), 'Minutes posted.');
+  bindForm('expForm', 'expenses', () => ({ date: val('expDate'), item: val('expItem'), amount: val('expAmount'), details: val('expDetails') }), 'Expense posted.');
+  bindForm('conForm', 'contributions', () => ({ title: val('conTitle'), amount: val('conAmount'), deadline: val('conDeadline'), details: val('conDetails') }), 'Contribution posted.');
+
+  $('#extraForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Saving');
+    const res = await call('addExtraContribution', { studentIndex: Number(val('extraStudent')), amount: val('extraAmount'), note: val('extraNote') });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      state.data.extraContributions = res.rows;
+      e.target.reset();
+      e.target.hidden = true;
+      renderExtraContributions();
+      refreshFundsGlance();
+      toast('Recorded.');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  $('#sugForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Sending');
+    const res = await call('submitSuggestion', { category: val('sugCategory'), message: val('sugMessage'), anonymous: $('#sugAnon').checked });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      e.target.reset();
+      $('#sugCount').textContent = '0 of 2000 characters';
+      toast('Suggestion sent. Thank you!');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+  $('#sugMessage').addEventListener('input', e => { $('#sugCount').textContent = e.target.value.length + ' of 2000 characters'; });
+
+  // ------------------------------------------------------------------ elections & donations forms
+  function addCandidateRow() {
+    const wrap = $('#elecCandidateInputs');
+    const row = document.createElement('div');
+    row.className = 'candidate-row';
+    row.innerHTML = '<input class="input candidate-input" maxlength="60" placeholder="Candidate name">' +
+      '<button type="button" class="textbtn danger" data-remove-candidate>Remove</button>';
+    wrap.appendChild(row);
+  }
+  $('#elecAddCandidate').addEventListener('click', () => addCandidateRow());
+
+  $('#electionCreateForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const candidates = $$('.candidate-input').map(i => i.value.trim()).filter(Boolean);
+    if (candidates.length < 2) { toast('Add at least two candidates.', 'error'); return; }
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Creating');
+    const res = await call('createElection', { title: val('elecTitle'), candidates });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      state.data.elections = res.elections;
+      e.target.reset();
+      $('#elecCandidateInputs').innerHTML = '';
+      e.target.hidden = true;
+      renderElections();
+      toast('Election created as a draft.');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  $('#donationInfoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Saving');
+    const res = await call('setDonationInfo', { accountInfo: val('donAccountInput'), note: val('donNoteInput') });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      state.data.donationInfo = res.donationInfo;
+      e.target.hidden = true;
+      renderDonations();
+      toast('Donation info updated.');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  $('#donationForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Sending');
+    const amount = val('donAmount');
+    const res = await call('submitDonationTicket', { message: val('donMessage'), amount: amount ? amount : null });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      e.target.reset();
+      $('#donTicketCode').textContent = res.ticketCode;
+      $('#donTicketResult').hidden = false;
+      $('#donTicketResult').scrollIntoView({ block: 'nearest' });
+      toast('Request submitted anonymously. Save your ticket code!');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  $('#donReceiptForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Submitting');
+    const res = await call('submitDonationReceipt', { ticketCode: val('donTicketCodeInput'), receiptNumber: val('donReceiptNumber') });
+    setBusy(btn, false);
+    if (res && res.ok) {
+      e.target.reset();
+      toast('Receipt submitted. Thank you!');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  // A vote form is created dynamically inside an election card, so it's bound by delegation.
+  document.addEventListener('submit', async e => {
+    const form = e.target.closest('[data-vote-form]');
+    if (!form) return;
+    e.preventDefault();
+    const choice = form.querySelector('input[type=radio]:checked');
+    if (!choice) { toast('Choose a candidate first.', 'error'); return; }
+    const eid = form.dataset.voteForm;
+    const ok = await confirmBox('Cast this vote?', 'You can only vote once in this election, and the choice cannot be changed afterward.', 'Cast vote');
+    if (!ok) return;
+    const btn = form.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Voting');
+    const res = await call('castVote', eid, choice.value);
+    setBusy(btn, false);
+    if (res && res.ok) {
+      state.data.elections = res.elections;
+      renderElections();
+      toast('Your vote has been counted.');
+    } else if (res) {
+      toast(res.error, 'error');
+    }
+  });
+
+  // ------------------------------------------------------------------ events
+  $$('.seg button').forEach(b => b.addEventListener('click', () => {
+    $$('.seg button').forEach(x => x.classList.toggle('active', x === b));
+    $('#studentForm').hidden = b.dataset.mode !== 'student';
+    $('#officerForm').hidden = b.dataset.mode !== 'officer';
+    setLoginError('');
+  }));
+
+  $$('.pw-toggle').forEach(b => b.addEventListener('click', () => {
+    const input = document.getElementById(b.dataset.target);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    b.textContent = show ? 'Hide' : 'Show';
+  }));
+
+  $('#studentForm').addEventListener('submit', e => {
+    e.preventDefault();
+    doLogin({ type: 'student', name: val('sName'), password: val('sNum') }, e.target.querySelector('button[type=submit]'));
+  });
+  $('#officerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    doLogin({ type: 'officer', role: val('oRole'), password: val('oPass') }, e.target.querySelector('button[type=submit]'));
+  });
+
+  $('#logoutBtn').addEventListener('click', () => {
+    const t = state.token;
+    if (t) run('logout', t).catch(() => {});
+    forceLogout();
+  });
+  $('#refreshBtn').addEventListener('click', () => refreshData(false));
+
+  // Remember which payment dropdowns are open so they stay open when the page redraws.
+  document.addEventListener('toggle', e => {
+    const d = e.target;
+    if (d && d.matches && d.matches('details.tracker')) {
+      if (d.open) state.openTrackers.add(d.dataset.cid); else state.openTrackers.delete(d.dataset.cid);
+    }
+  }, true);
+
+  document.addEventListener('click', async e => {
+    // Click a student's tile to switch between paid and not yet paid
+    const tile = e.target.closest('button[data-pay]');
+    if (tile) {
+      if (tile.classList.contains('pending')) return;
+      const cid = tile.dataset.pay, i = Number(tile.dataset.i);
+      const wasPaid = tile.classList.contains('paid');
+      tile.classList.add('pending');
+      applyPaid(cid, [i], !wasPaid);                       // update instantly
+      const res = await call('setPaid', cid, i, !wasPaid);  // then save
+      tile.classList.remove('pending');
+      if (!(res && res.ok)) {                              // save failed: put it back
+        applyPaid(cid, [i], wasPaid);
+        const d = trackerEl(cid); if (d) d.open = true;
+        if (res) toast(res.error, 'error');
+      }
+      return;
+    }
+
+    // Mark everyone as paid / reset everyone
+    const bulk = e.target.closest('[data-payall]');
+    if (bulk) {
+      const cid = bulk.dataset.payall, paid = bulk.dataset.val === '1';
+      const roster = state.data.roster || [];
+      const ok = await confirmBox(
+        paid ? 'Mark everyone as paid?' : 'Reset everyone to not yet paid?',
+        paid ? 'All ' + roster.length + ' students will be marked as paid for this contribution.'
+             : 'All students will be marked as not yet paid for this contribution.',
+        paid ? 'Mark all as paid' : 'Reset all');
+      if (!ok) return;
+      state.data.payments = state.data.payments || {};
+      const before = (state.data.payments[cid] || []).slice();
+      applyPaid(cid, roster.map((_, i) => i), paid);
+      const res = await call('setPaidAll', cid, paid);
+      if (!(res && res.ok)) {
+        state.data.payments[cid] = before;
+        renderFinance();
+        if (res) toast(res.error, 'error');
+      } else {
+        toast(paid ? 'Everyone is marked as paid.' : 'Everyone is reset to not yet paid.');
+      }
+      return;
+    }
+
+    const tab = e.target.closest('[data-view]');
+    if (tab) { showView(tab.dataset.view); return; }
+
+    const go = e.target.closest('[data-goto]');
+    if (go) { showView(go.dataset.goto); return; }
+
+    const removeCand = e.target.closest('[data-remove-candidate]');
+    if (removeCand) { removeCand.closest('.candidate-row').remove(); return; }
+
+    const tog = e.target.closest('[data-toggle]');
+    if (tog) {
+      const panel = document.getElementById(tog.dataset.toggle);
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) {
+        if (panel.id === 'expForm' && !val('expDate')) document.getElementById('expDate').value = todayStr();
+        if (panel.id === 'minForm' && !val('minDate')) document.getElementById('minDate').value = todayStr();
+        if (panel.id === 'electionCreateForm' && !$('#elecCandidateInputs').children.length) { addCandidateRow(); addCandidateRow(); }
+        if (panel.id === 'donationInfoForm') {
+          const info = state.data.donationInfo || {};
+          $('#donAccountInput').value = info.accountInfo || '';
+          $('#donNoteInput').value = info.note || '';
+        }
+        const first = panel.querySelector('input,textarea'); if (first) first.focus();
+        panel.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+
+    const elecAction = e.target.closest('[data-elec-action]');
+    if (elecAction) {
+      const action = elecAction.dataset.elecAction, id = elecAction.dataset.id;
+      let res;
+      if (action === 'open') {
+        res = await call('openElection', id);
+      } else if (action === 'close') {
+        const ok = await confirmBox('Close this election?', 'Voting will stop immediately. You will then be able to see who voted for whom.', 'Close election');
+        if (!ok) return;
+        res = await call('closeElection', id);
+      } else if (action === 'delete') {
+        const ok = await confirmBox('Delete this election?', 'All votes for it will be removed too. This cannot be undone.', 'Delete');
+        if (!ok) return;
+        res = await call('removeElection', id);
+      }
+      if (res && res.ok) { state.data.elections = res.elections; renderElections(); }
+      else if (res) toast(res.error, 'error');
+      return;
+    }
+
+    const donAction = e.target.closest('[data-don-action]');
+    if (donAction) {
+      const action = donAction.dataset.donAction, id = donAction.dataset.id;
+      let res;
+      if (action === 'resolve') res = await call('resolveDonationTicket', id);
+      else if (action === 'reopen') res = await call('reopenDonationTicket', id);
+      else if (action === 'delete') {
+        const ok = await confirmBox('Delete this ticket?', 'This cannot be undone.', 'Delete');
+        if (!ok) return;
+        res = await call('removeDonationTicket', id);
+      }
+      if (res && res.ok) { state.data.donations = res.donations; renderDonations(); }
+      else if (res) toast(res.error, 'error');
+      return;
+    }
+
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const section = del.dataset.del, id = del.dataset.id;
+      const ok = await confirmBox('Delete this entry?', 'It will be removed for everyone and cannot be undone.', 'Delete');
+      if (!ok) return;
+      del.disabled = true;
+      let res;
+      if (section === 'suggestions') res = await call('removeSuggestion', id);
+      else if (section === 'extraContribution') res = await call('removeExtraContribution', id);
+      else res = await call('removeEntry', section, id);
+      if (res && res.ok) {
+        if (section === 'extraContribution') { state.data.extraContributions = res.rows; renderExtraContributions(); refreshFundsGlance(); }
+        else state.data[section] = res.rows;
+        if (section !== 'extraContribution') renderAll();
+        toast('Entry deleted.');
+      } else {
+        del.disabled = false;
+        if (res) toast(res.error, 'error');
+      }
+    }
+  });
+
+  // ------------------------------------------------------------------ start
+  (function init() {
+    const saved = store.get();
+    if (!saved) { showLogin(); return; }
+    $('#splash').hidden = false;
+    state.token = saved;
+    run('resume', saved).then(res => {
+      if (res && res.ok) { applyPayload(res); enterApp(); }
+      else { store.clear(); state.token = null; showLogin(); }
+    }).catch(() => { store.clear(); state.token = null; showLogin(); });
+  })();
+})();
+</script>
+</body>
+</html>
