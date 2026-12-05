@@ -1,7 +1,7 @@
 (function () {
 'use strict';
-const API = 'PASTE-APPS-SCRIPT-WEB-APP-URL';
-const CLIENT_ID = 'PASTE-YOUR-CLIENT-ID.apps.googleusercontent.com';
+const API = 'https://script.google.com/macros/s/AKfycbxqCnstBZFuMMFmXIL4SAabJ_pcraGDVCJv5IRwHFTqmVNnI4z3GRDuL6tbkO0pIgJkbQ/exec';
+const CLIENT_ID = '621033319685-g0ha3385jt04gvs5ism4esg7v3ibm29s.apps.googleusercontent.com';
 
 const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
